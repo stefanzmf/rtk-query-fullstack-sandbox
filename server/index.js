@@ -5,11 +5,11 @@ const { faker } = require("@faker-js/faker");
 const app = express();
 const PORT = 5001;
 
-// Allow React dev server (localhost:5173) for CORS
 app.use(cors({
   origin: "http://localhost:5173"
 }));
 
+app.use(express.json());
 // Mock dataset: 100 users
 const data = Array.from({ length: 100 }, (_, i) => ({
   id: i + 1,
@@ -49,8 +49,8 @@ app.get("/users", (req, res) => {
     data: users,
     pagination: {
       limit,
-      startCursor: users[0]?.id ?? null,
-      endCursor: users[users.length - 1]?.id ?? null,
+      before: users[0]?.id ?? null,
+      after: users[users.length - 1]?.id ?? null,
       hasPreviousPage: users[0]?.id > 1,
       hasNextPage: users[users.length - 1]?.id < data[data.length - 1].id,
       totalCount: data.length,
@@ -80,7 +80,7 @@ app.post("/users/insert", (req, res) => {
   // Insert at the specified index
   data.splice(index, 0, newUser);
 
-  res.json({ message: "Random user inserted", user: newUser });
+  res.json({ user: newUser, index });
 });
 
 

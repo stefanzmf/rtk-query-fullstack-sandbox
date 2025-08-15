@@ -1,15 +1,13 @@
-import './App.css'
+import "./App.css";
+
+import UsersListing from "@modules/Users/UsersListing.tsx";
 
 function App() {
-
   return (
     <div id="app-container">
-
-    <p>
-      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto corporis culpa deserunt dignissimos, ducimus exercitationem in ipsa maiores nobis odit officiis quaerat, quod sunt temporibus voluptatibus! Accusamus architecto autem eaque!
-    </p>
+      <UsersListing />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
